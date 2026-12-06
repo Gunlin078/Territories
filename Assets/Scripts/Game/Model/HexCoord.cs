@@ -1,16 +1,14 @@
-using UnityEngine;
+using System;
 
-public class HexCoord : MonoBehaviour
+public readonly struct HexCoord : IEquatable<HexCoord>
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public readonly int Q, R;
+    public int S => -Q - R;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public HexCoord(int q, int r) { Q = q; R = r; }
+
+    public bool Equals(HexCoord o) => Q == o.Q && R == o.R;
+    public override bool Equals(object obj) => obj is HexCoord o && Equals(o);
+    public override int GetHashCode() => HashCode.Combine(Q, R);
+    public override string ToString() => $"({Q},{R})";
 }

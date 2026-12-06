@@ -1,16 +1,7 @@
-using UnityEngine;
 
-public class Unit : MonoBehaviour
+public class Unit
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public Player Owner { get; set; }
+    public HexCoord Position { get; set; }
+    // потом: hp, moveCost, attack...
 }

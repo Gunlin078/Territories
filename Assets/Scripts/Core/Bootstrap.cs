@@ -1,16 +1,19 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-1000)]
 public class Bootstrap : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private string mainMenuScene = "MainMenu";
+
+    private void Awake()
     {
-        
+        DontDestroyOnLoad(gameObject);
+        Services.Register<ISceneLoader>(new SceneLoader());
+        Services.Register<IEventBus>(new EventBus());
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        Services.Get<ISceneLoader>().LoadScene(mainMenuScene);
     }
 }

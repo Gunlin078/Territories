@@ -1,16 +1,16 @@
-using UnityEngine;
+using System.Collections.Generic;
+using System;
 
-public class Services : MonoBehaviour
+public static class Services
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private static readonly Dictionary<Type, object> _map = new();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public static void Register<T>(T service) where T : class
+        => _map[typeof(T)] = service;
+
+    public static T Get<T>() where T : class
+        => _map.TryGetValue(typeof(T), out var s) ? (T)s
+            : throw new InvalidOperationException($"Service {typeof(T).Name} not registered");
+
+    public static void Clear() => _map.Clear();
 }

@@ -1,16 +1,11 @@
-using UnityEngine;
+using System.Collections.Generic;
 
-public class GameModel : MonoBehaviour
+public class GameModel
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public HexGrid Grid { get; } = new();
+    public List<Player> Players { get; } = new();
+    public int CurrentPlayerIndex { get; set; }
+    public Player CurrentPlayer => Players[CurrentPlayerIndex];
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public const int MaxActionPointsPerTurn = 3;
 }

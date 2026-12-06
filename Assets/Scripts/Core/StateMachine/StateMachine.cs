@@ -1,16 +1,12 @@
-using UnityEngine;
 
-public class StateMachine : MonoBehaviour
+public sealed class StateMachine
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public IState Current { get; private set; }
 
-    // Update is called once per frame
-    void Update()
+    public void ChangeState(IState next)
     {
-        
+        Current?.Exit();
+        Current = next;
+        Current?.Enter();
     }
 }

@@ -1,16 +1,13 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public int Id { get; }
+    public Color Color { get; }
+    public int ActionPoints { get; private set; }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public Player(int id, Color color) { Id = id; Color = color; }
+
+    public void ResetActionPoints(int max) => ActionPoints = max;
+    public void Spend(int n) => ActionPoints -= n;
 }

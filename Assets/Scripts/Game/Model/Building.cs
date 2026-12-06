@@ -1,16 +1,7 @@
-using UnityEngine;
 
-public class Building : MonoBehaviour
+public class Building
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public Player Owner { get; set; }
+    public HexCoord Position { get; set; }
+    // потом: тип, доход...
 }

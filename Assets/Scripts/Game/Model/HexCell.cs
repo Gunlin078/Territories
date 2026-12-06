@@ -1,16 +1,12 @@
-using UnityEngine;
 
-public class HexCell : MonoBehaviour
+public class HexCell
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public HexCoord Coord { get; }
+    public Player Owner { get; set; }         // null = ничей
+    public Unit Unit { get; set; }            // максимум одно
+    public Building Building { get; set; }    // максимум одно
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public bool IsEmpty => Unit == null && Building == null;
+
+    public HexCell(HexCoord coord) { Coord = coord; }
 }

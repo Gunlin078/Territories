@@ -1,16 +1,20 @@
-using UnityEngine;
 
-public class TurnEndPhase : MonoBehaviour
+public class TurnEndPhase : IState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private readonly GameModel _model;
+    private readonly StateMachine _fsm;
+    private readonly IEventBus _bus;
+    public IState NextStart { get; set; }
 
-    // Update is called once per frame
-    void Update()
+    public TurnEndPhase(GameModel model, StateMachine fsm, IEventBus bus)
+    { _model = model; _fsm = fsm; _bus = bus; }
+
+    public void Enter()
     {
-        
+        _bus.Publish(new TurnEndedEvent(_model.CurrentPlayer));
+        _model.CurrentPlayerIndex =
+            (_model.CurrentPlayerIndex + 1) % _model.Players.Count;
+        _fsm.ChangeState(NextStart);
     }
+    public void Exit() { }
 }

@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class HexGridView : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private HexGrid _grid;
 
-    // Update is called once per frame
-    void Update()
+    public void Initialize(HexGrid grid)
     {
+        _grid = grid;
+        Debug.Log($"[HexGridView] Инициализирован с {grid.Count} клетками.");
         
+        // СЮДА ПОЗЖЕ: логика создания визуальных клеток (HexCellView)
     }
 }

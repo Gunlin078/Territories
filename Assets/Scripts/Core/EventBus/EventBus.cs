@@ -1,16 +1,21 @@
-using UnityEngine;
+using System.Collections.Generic;
+using System;
 
-public class EventBus : MonoBehaviour
+public class EventBus : IEventBus
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private readonly Dictionary<Type, Delegate> _handlers = new();
 
-    // Update is called once per frame
-    void Update()
+    public void Subscribe<T>(Action<T> handler)
+        => _handlers[typeof(T)] = Delegate.Combine(
+               _handlers.TryGetValue(typeof(T), out var d) ? d : null, handler);
+
+    public void Unsubscribe<T>(Action<T> handler)
+        => _handlers[typeof(T)] = Delegate.Remove(
+               _handlers.TryGetValue(typeof(T), out var d) ? d : null, handler);
+
+    public void Publish<T>(T evt)
     {
-        
+        if (_handlers.TryGetValue(typeof(T), out var d))
+            (d as Action<T>)?.Invoke(evt);
     }
 }

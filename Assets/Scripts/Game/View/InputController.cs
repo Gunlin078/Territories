@@ -2,15 +2,16 @@ using UnityEngine;
 
 public class InputController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private GameModel _model;
+    private TurnManager _turnManager;
+    private HexGridView _gridView;
 
-    // Update is called once per frame
-    void Update()
+    public void Initialize(GameModel model, TurnManager turnManager, HexGridView gridView)
     {
+        _model = model;
+        _turnManager = turnManager;
+        _gridView = gridView;
         
+        // СЮДА ПОЗЖЕ: логика кликов мышью и raycast'а по гексам
     }
 }
