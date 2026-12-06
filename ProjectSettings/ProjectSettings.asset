@@ -4,7 +4,7 @@
 PlayerSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 29
-  productGUID: 5d76f11fbe53a9d468c90d4806e1bdd6
+  productGUID: e2a445bcfe15882489e386b7e91523b6
   AndroidProfiler: 0
   AndroidFilterTouchesWhenObscured: 0
   AndroidEnableSustainedPerformanceMode: 0
@@ -687,10 +687,10 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: 31d3c694-6605-4365-b7ae-5ccba27b4520
+  cloudProjectId: a2012cb2-d845-498e-9dc3-3a0931c11c5a
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Territories
+  projectName: Territories 2026-12-05_17-18-16
   organizationId: meridyadev
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
